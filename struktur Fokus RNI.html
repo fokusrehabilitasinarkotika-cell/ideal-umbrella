@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOKUS · Struktur Organisasi Lengkap</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #eef0f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .organigram {
+            max-width: 1400px;
+            width: 100%;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+            padding: 30px 25px;
+            border: 1px solid rgba(178, 34, 34, 0.25);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #b22222;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            border-bottom: 4px solid #b22222;
+            padding-bottom: 15px;
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 35px;
+            background: #ffe9e8;
+            display: inline-block;
+            padding: 6px 35px;
+            border-radius: 50px;
+            margin-left: auto;
+            margin-right: auto;
+            width: fit-content;
+            font-weight: 400;
+        }
+
+        .level {
+            margin-bottom: 45px;
+        }
+
+        .level-title {
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: white;
+            background-color: #b22222;
+            display: inline-block;
+            padding: 6px 28px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            letter-spacing: 1.2px;
+            border: 1px solid #8b1a1a;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 18px;
+            min-width: 210px;
+            flex: 0 1 auto;
+            box-shadow: 0 12px 28px -10px rgba(178, 34, 34, 0.2);
+            text-align: center;
+            border: 2px solid #b22222;
+            transition: 0.15s;
+        }
+
+        .card h3 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #b22222;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #b22222;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .name-list {
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .name-list ul {
+            list-style: none;
+            padding-left: 5px;
+        }
+
+        .name-list li {
+            padding: 6px 0;
+            border-bottom: 1px dotted #e6b8b8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .name-list li i {
+            color: #b22222;
+            width: 20px;
+            font-size: 0.9rem;
+        }
+
+        .empty-note {
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 12px 8px;
+            background: #fafafa;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .connector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0 15px;
+            color: #b22222;
+            font-size: 1.5rem;
+        }
+
+        .line {
+            height: 3px;
+            width: 100px;
+            background: linear-gradient(90deg, transparent, #b22222, transparent);
+        }
+
+        /* GRID DIVISI */
+        .divisi-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .divisi-card {
+            background: white;
+            border-radius: 26px;
+            padding: 15px 12px 18px;
+            width: 240px;
+            box-shadow: 0 14px 28px -12px rgba(178, 34, 34, 0.3);
+            border: 2px solid #b22222;
+        }
+
+        .divisi-card h4 {
+            background-color: #b22222;
+            color: white;
+            padding: 12px 5px;
+            margin: -15px -12px 18px -12px;
+            border-radius: 24px 24px 0 0;
+            font-size: 1.1rem;
+            text-align: center;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .divisi-card ul {
+            list-style: none;
+            padding-left: 8px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .divisi-card li {
+            padding: 6px 4px;
+            border-bottom: 1px dotted #f0c0c0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .divisi-card li i {
+            color: #b22222;
+            width: 18px;
+            font-size: 0.8rem;
+        }
+
+        .jumlah {
+            font-weight: 700;
+            background: white;
+            color: #b22222;
+            padding: 0 10px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-left: 6px;
+        }
+
+        .footer {
+            border-top: 2px dashed #b22222;
+            padding-top: 25px;
+            margin-top: 35px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            font-size: 0.95rem;
+            color: #2c3e50;
+        }
+
+        .footer i {
+            color: #b22222;
+            margin-right: 6px;
+        }
+
+        .note {
+            background: #fef0ef;
+            padding: 8px 25px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="organigram">
+        <h1>STRUKTUR ORGANISASI</h1>
+        <div class="subhead">FOKUS REHABILITASI NARKOTIKA INDONESIA</div>
+
+        <!-- LEVEL 1: KETUA & PENGAWAS (ditampilkan agar hierarki jelas) -->
+        <div class="level">
+            <div class="level-title">PIMPINAN EKSEKUTIF</div>
+            <div class="row">
+                <div class="card">
+                    <h3><i class="fas fa-crown"></i> KETUA</h3>
+                    <div class="name-list">
+                        <ul>
+                            <li><i class="fas fa-user"></i> MIFTA FARIZ BOLI MALAKALU, S.H.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-eye"></i> PENGAWAS 1</h3>
+                    <div class="name-list">
+                        <ul>
+                            <li><i class="fas fa-user"></i> IR. SUGENG WIJAYA</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-eye"></i> PENGAWAS 2</h3>
+                    <div class="name-list">
+                        <ul>
+                            <li><i class="fas fa-user"></i> LIAUW EDDY SUD</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-eye"></i> PENGAWAS 3</h3>
+                    <div class="empty-note">(lowong)</div>
+                </div>
+            </div>
+            <div class="connector">
+                <span class="line"></span>
+                <i class="fas fa-arrow-down"></i>
+                <span class="line"></span>
+            </div>
+        </div>
+
+        <!-- LEVEL 2: SEKRETARIS & BENDAHARA (dari data) -->
+        <div class="level">
+            <div class="level-title">MANAJEMEN</div>
+            <div class="row">
+                <div class="card">
+                    <h3><i class="fas fa-file-alt"></i> SEKRETARIS</h3>
+                    <div class="name-list">
+                        <ul>
+                            <li><i class="fas fa-user"></i> ADLIN ADAIR</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-coins"></i> BENDAHARA</h3>
+                    <div class="name-list">
+                        <ul>
+                            <li><i class="fas fa-user"></i> GINOLA TARIGAN, S.Kom.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin: 25px 0 5px;">
+                <span style="background: #b22222; color: white; padding: 6px 30px; border-radius: 40px; font-weight: 500;">
+                    <i class="fas fa-arrow-down"></i> PROGRAM MANAGER <i class="fas fa-arrow-down"></i>
+                </span>
+            </div>
+        </div>
+
+        <!-- LEVEL 3: PROGRAM MANAGER -->
+        <div class="level">
+            <div class="row">
+                <div class="card" style="min-width: 260px;">
+                    <h3><i class="fas fa-bullseye"></i> PROGRAM MANAGER</h3>
+                    <div class="name-list">
+                        <ul>
+                            <li><i class="fas fa-user"></i> WHISNU ERDIANTO</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="connector">
+                <span class="line"></span>
+                <i class="fas fa-arrow-down"></i>
+                <span class="line"></span>
+            </div>
+            <div style="text-align: center; color: #b22222; font-weight: 600;">KOORDINATOR LAPANGAN</div>
+        </div>
+
+        <!-- LEVEL 4: DIVISI LAPANGAN (seluruh personel sesuai data) -->
+        <div class="level">
+            <div class="level-title">TIM LAPANGAN (25 personil)</div>
+            <div class="divisi-grid">
+                <!-- KONSELOR (9 orang) : no.2,3,5,6,7,8,9,10,11 -->
+                <div class="divisi-card">
+                    <h4><i class="fas fa-comment-dots"></i> KONSELOR <span class="jumlah">9</span></h4>
+                    <ul>
+                        <li><i class="fas fa-user"></i> AZRONI SIDDIK</li>
+                        <li><i class="fas fa-user"></i> ZAINI ELHUDAYA, S.SN</li>
+                        <li><i class="fas fa-user"></i> FERY SITUMEANG</li>
+                        <li><i class="fas fa-user"></i> KHAIRUL HAFIZIN, S.MN</li>
+                        <li><i class="fas fa-user"></i> FERDIAN ZUFRI NST</li>
+                        <li><i class="fas fa-user"></i> ABDUL ROZAQ</li>
+                        <li><i class="fas fa-user"></i> ISMAIL</li>
+                        <li><i class="fas fa-user"></i> ADLI RANGKUTI, S.Pd.I</li>
+                        <li><i class="fas fa-user"></i> RIPAL RASI TEVRI</li>
+                    </ul>
+                </div>
+
+                <!-- ASSIST KONSELOR (4 orang) : no.12,13,14,15 -->
+                <div class="divisi-card">
+                    <h4><i class="fas fa-handshake"></i> ASSIST KONSELOR <span class="jumlah">4</span></h4>
+                    <ul>
+                        <li><i class="fas fa-user"></i> YOGA RUANDA</li>
+                        <li><i class="fas fa-user"></i> WIDIA NINGSIH</li>
+                        <li><i class="fas fa-user"></i> FIKA INDRALOKA</li>
+                        <li><i class="fas fa-user"></i> ALAMIN, SH</li>
+                    </ul>
+                </div>
+
+                <!-- ADMINISTRASI (2 orang) : no.17,18 (Ginola sudah di bendahara) -->
+                <div class="divisi-card">
+                    <h4><i class="fas fa-folder-open"></i> ADMINISTRASI <span class="jumlah">2</span></h4>
+                    <ul>
+                        <li><i class="fas fa-user"></i> TRIANA SARI NINGSIH, S.H.</li>
+                        <li><i class="fas fa-user"></i> RINDI ANTIKA, S.Pd.</li>
+                    </ul>
+                </div>
+
+                <!-- PENJANGKAUAN (2 orang) : no.19,20 -->
+                <div class="divisi-card">
+                    <h4><i class="fas fa-street-view"></i> PENJANGKAUAN <span class="jumlah">2</span></h4>
+                    <ul>
+                        <li><i class="fas fa-user"></i> RIZKY RAHMADANI</li>
+                        <li><i class="fas fa-user"></i> KIKI PERNANDO</li>
+                    </ul>
+                </div>
+
+                <!-- KEAMANAN (2 orang) : no.21,22 -->
+                <div class="divisi-card">
+                    <h4><i class="fas fa-shield-halved"></i> KEAMANAN <span class="jumlah">2</span></h4>
+                    <ul>
+                        <li><i class="fas fa-user"></i> INDRA KISWOYO</li>
+                        <li><i class="fas fa-user"></i> BAGUS WHISNU</li>
+                    </ul>
+                </div>
+
+                <!-- PEKSOS (3 orang) : no.23,24,25 -->
+                <div class="divisi-card">
+                    <h4><i class="fas fa-people-group"></i> PEKSOS <span class="jumlah">3</span></h4>
+                    <ul>
+                        <li><i class="fas fa-user"></i> DOMITA RIZKI A, S.Sos.</li>
+                        <li><i class="fas fa-user"></i> MHD SUIB, S.Sos.</li>
+                        <li><i class="fas fa-user"></i> LASSINAR PASARIBU, S.Keb.</li>
+                    </ul>
+                </div>
+
+                <!-- PERIBADATAN (3 orang) : no.26,27,28 -->
+                <div class="divisi-card">
+                    <h4><i class="fas fa-mosque"></i> PERIBADATAN <span class="jumlah">3</span></h4>
+                    <ul>
+                        <li><i class="fas fa-user"></i> ANDREANSYAH</li>
+                        <li><i class="fas fa-user"></i> USTADZ DAYU</li>
+                        <li><i class="fas fa-user"></i> USTADZ IRIANTO, S.Pd.I.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER INFORMASI -->
+        <div class="footer">
+            <span><i class="fas fa-users"></i> Total personil: 28 (data) + 4 pimpinan (asumsi) = 32</span>
+            <span class="note"><i class="fas fa-check"></i> Ketua & pengawas ditampilkan agar struktur puncak terlihat</span>
+            <span><i class="fas fa-file-lines"></i> Berdasarkan data SDM halaman 1/30</span>
+        </div>
+        <div style="text-align: center; margin-top: 15px; font-size: 0.8rem; color: #b22222; opacity: 0.8;">
+            <i class="fas fa-arrow-up"></i> Dari ketua hingga staf lapangan – seluruh nama sesuai gambar asli (keterangan lulus dihilangkan)
+        </div>
+    </div>
+</body>
+</html>
